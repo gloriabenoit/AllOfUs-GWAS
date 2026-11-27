@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Gloria BENOIT" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Phenotype - All of Us GWAS tutorial</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Phenotype";
+        var mkdocs_page_input_path = "pheno.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> All of Us GWAS tutorial
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Basics</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workbench/">Understanding the workbench</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../expected/">Expected runtime and cost</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Set up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../data/">Accessing data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cohort/">Building cohorts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bucket/">Creating buckets</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Input files</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../genetic/">Genetic data</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Phenotype</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#exporting-the-cohort">Exporting the cohort</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#formatting-the-data">Formatting the data</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ind/">Individuals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cov/">Covariates</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GWAS</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../gwas/">Running jobs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../results/">Assembling results</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Alternative options</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../binary/">Binary phenotypes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../maf/">MAF filtering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Running mutiple phenotypes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../strats/">Stratifying your phenotypes</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">All of Us GWAS tutorial</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Input files</li>
+      <li class="breadcrumb-item active">Phenotype</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/gloriabenoit/AllOfUs-GWAS/edit/master/docs/pheno.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="phenotype">Phenotype</h1>
+<h2 id="exporting-the-cohort">Exporting the cohort</h2>
+<p>To save our BMI cohort into a file, we need to do a Data Snapshot.
+In the <strong><em>Resources</em></strong> tab, select your <em>BMI</em> cohort and in the right panel click on "<em>Save data snapshot</em>".</p>
+<p>Under <em>Common selections</em> in the left panel, we select only <em>Tables that contain cohort-defining criteria</em>.
+In the righ panel, you will see a <em>Tables</em> column which corresponds to the tables we will output.
+There you should only see <em>bmi</em>.</p>
+<p>Not all fields are of interest to us, so we keep only a selection:</p>
+<ul>
+<li>PERSON_ID</li>
+<li>VALUE_NUMERIC</li>
+<li>AGE_AT_OCCURENCE</li>
+<li>MEASUREMENT_TYPE_CONCEPT_ID</li>
+</ul>
+<p>We choose to export it only as a zipped CSV file and save it in our <em>gwas_tutorial</em> bucket.
+This will output one file:</p>
+<ul>
+<li><em>bmi</em> table: <code>&lt;date&gt;_&lt;time&gt;_&lt;random_digits&gt;_data_bmi-&lt;Twelve 0&gt;.csv.gz</code></li>
+</ul>
+<p>Once exported, it will be saved at the root of your workspace and you will need to launch an app to access it.
+For ease of use, we will also rename the file and move them to a specific directory.</p>
+<pre class="highlight"><code class="language-bash">mv *_data_bmi-000000000000.csv.gz data/raw/BMI.data.csv.gz</code></pre>
+<h2 id="formatting-the-data">Formatting the data</h2>
+<p>We now need to process the data to make a phenotype file readable by PLINK.
+The BMI data has two types of measurements:</p>
+<ul>
+<li>From physical examination (44818701)</li>
+<li>Patient self-report (32865)</li>
+</ul>
+<p>We will keep participants with physical examination data first, and if they don't have that data, we will keep the value for the self-report.</p>
+<pre class="highlight"><code class="language-python">"""Format BMI phenotype data."""
+
+import polars as pl
+
+df = pl.read_csv("../data/raw/BMI.data.csv.gz")
+
+# Keep one value
+df = df.sort("measurement_type_concept_id", descending=True)
+df = df.unique("person_id", keep="first", maintain_order=True)
+
+bmi = df.select("person_id", "value_numeric").rename({"person_id": "IID", "value_numeric": "BMI"})
+
+bmi.write_csv("../data/processed/BMI.tsv",
+              separator="\t")</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../genetic/" class="btn btn-neutral float-left" title="Genetic data"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ind/" class="btn btn-neutral float-right" title="Individuals">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2026 Gloria Benoit</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/gloriabenoit/AllOfUs-GWAS" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../genetic/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ind/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
