@@ -1,0 +1,49 @@
+site_name: All of Us GWAS tutorial
+repo_url: https://github.com/gloriabenoit/AllOfUs-GWAS
+site_author: Gloria BENOIT
+site_description: A step-by-step guide for performing a GWAS on All of Us Researcher Workbench.
+copyright: Copyright &copy; 2026 Gloria Benoit
+
+nav:
+    - Basics:
+      - Home: index.md
+      - Understanding the workbench: workbench.md
+      - Expected runtime and cost: expected.md
+    - Set up:
+      - Accessing data: data.md
+      - Building cohorts: cohort.md
+      - Creating buckets: bucket.md
+    - Input files:
+      - Genetic data: genetic.md
+      - Phenotype: pheno.md
+      - Individuals: ind.md
+      - Covariates: cov.md
+    - GWAS:
+      - Running jobs: gwas.md
+      - Assembling results: results.md
+    - Alternative options:
+      - Binary phenotypes: binary.md
+      - MAF filtering: maf.md
+      - Running mutiple phenotypes: multi.md
+      - Stratifying your phenotypes: strats.md
+
+theme:
+  name: readthedocs
+  features:
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
