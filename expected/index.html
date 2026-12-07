@@ -62,6 +62,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../bucket/">Creating buckets</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../app/">Launching an app</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Input files</span></p>
               <ul>
@@ -76,7 +78,9 @@
               </ul>
               <p class="caption"><span class="caption-text">GWAS</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../gwas/">Running jobs</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../framework/">Common framework</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../gwas/">Splitting jobs</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../results/">Assembling results</a>
                   </li>
@@ -287,8 +291,6 @@
 </tr>
 </tbody>
 </table>
-<p>All jobs are run using the same machine, <code>n2-standard-8</code>, only the attached data disk size changes.
-This standard machine costs <strong>0,388472 $US / 1 hour</strong> (corresponding to the <a href="https://cloud.google.com/products/compute/pricing/general-purpose#n2-machine-types">rates</a> as of October 2026).</p>
 <h2 id="general-information">General information</h2>
 <p>the primary cost driver is typically the VM itself. Additional charges will apply for persistent disk storage, networking, logging, and other cloud services depending on the workflow. As a result, your calculation is best viewed as an approximation rather than an exact prediction of the final billed amount. Regarding your specific questions:</p>
 <p>Compute charges generally begin when the cloud resources are provisioned and the virtual machine starts running, not when your analysis code begins doing useful work. This means time spent starting up the VM, pulling containers, staging files, and shutting down resources can contribute to costs. Charges are incurred as cloud resources are consumed, but there is typically a delay before they appear in billing reports. Billing information is not always reflected immediately after job completion. Depending on the service, costs may take several hours or longer to appear in reporting dashboards.</p>
@@ -317,7 +319,7 @@ To do so, you can follow these steps:</p>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
-      <p>Copyright &copy; 2026 Gloria Benoit</p>
+      <p>Copyright &copy; 2026 Statistical Genetics, Institut Pasteur</p>
   </div>
 
   Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.

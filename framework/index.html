@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Gloria BENOIT" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Common framework - All of Us GWAS tutorial</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Common framework";
+        var mkdocs_page_input_path = "framework.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> All of Us GWAS tutorial
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Basics</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workbench/">Understanding the workbench</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../expected/">Expected runtime and cost</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Set up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../data/">Accessing data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cohort/">Building cohorts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bucket/">Creating buckets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../app/">Launching an app</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Input files</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../genetic/">Genetic data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pheno/">Phenotype</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ind/">Individuals</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cov/">Covariates</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">GWAS</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Common framework</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#environnement-variables">Environnement variables</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#using-dsub">Using dsub</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../gwas/">Splitting jobs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../results/">Assembling results</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Alternative options</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../binary/">Binary phenotypes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../maf/">MAF filtering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Running mutiple phenotypes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../strats/">Stratifying your phenotypes</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">All of Us GWAS tutorial</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">GWAS</li>
+      <li class="breadcrumb-item active">Common framework</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/gloriabenoit/AllOfUs-GWAS/edit/master/docs/framework.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="common-framework">Common framework</h1>
+<p>There are a number of files that can be reused across GWAS or other analysis.</p>
+<h2 id="environnement-variables">Environnement variables</h2>
+<p>To easily access key workspace-level variables, like the Google Cloud project, workspace buckets, and CDR, you can save the following code in a script named <code>set_my_env.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">#!/bin/bash
+
+username="Your username"
+
+export bucket=`wb resolve --id gwas_tutorial`
+export WORKSPACE_BUCKET_URL=`wb resource resolve --id gwas_tutorial`
+echo "WORKSPACE_BUCKET_URL"=$WORKSPACE_BUCKET_URL
+
+echo "GOOGLE_CLOUD_PROJECT="$GOOGLE_CLOUD_PROJECT
+echo "GOOGLE_PROJECT="$GOOGLE_PROJECT
+
+echo "WORKBENCH_USER_EMAIL"=$WORKBENCH_USER_EMAIL
+
+export WORKSPACE_CDR=`wb resolve --id C2025Q4R6`
+echo "WORKSPACE_CDR="$WORKSPACE_CDR
+
+export WORKSPACE_BUCKET=$WORKSPACE_BUCKET_URL
+echo "WORKSPACE_BUCKET="$WORKSPACE_BUCKET
+
+export DSUB_USER_NAME=$username
+echo "DSUB_USER_NAME="$DSUB_USER_NAME
+
+export DATASET_URL=`wb resolve --id vwb-aou-datasets-controlled-v9`
+echo "DATASET_URL="$DATASET_URL</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Don't forget to set <code>username</code> with your AoU username.</p>
+</div>
+<h2 id="using-dsub">Using dsub</h2>
+<p>We will use <a href="https://github.com/DataBiosphere/dsub">dsub</a> to make it easy to submit and run batch scripts in the cloud.
+With this, we will launch 22 jobs (one per chromosome) to parallelize the GWAS.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>For more information, please check the <a href="https://support.researchallofus.org/hc/en-us/articles/4692986669332-Use-dsub-in-the-All-of-Us-Researcher-Workbench">official documentation on the matter</a>.</p>
+</div>
+<p>To run, dsub needs a docker image.
+However, the <a href="https://hub.docker.com/r/biocontainer/plink2">docker image</a> suggested for running PLINK2 is outdated (Jan 2020).
+Therefore, we are using our <a href="https://hub.docker.com/r/vlegrand/plink_aof_ggs">own docker image</a> (version <em>5</em>) with a more recent version (Apr 2025).</p>
+<p>To run dsub more easily, you can save the following function in a script named <code>aou_dsub.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">function aou_dsub () {
+
+  # Get a shorter username to leave more characters for the job name.
+  local DSUB_USER_NAME="$(echo "${OWNER_EMAIL}" | cut -d@ -f1 | tr '.' '-' | tr -d '\r')"
+
+  dsub \
+      --provider google-batch \
+      --user-project "${GOOGLE_PROJECT}" \
+      --project "${GOOGLE_PROJECT}" \
+      --network "global/networks/network" \
+      --subnetwork "regions/us-central1/subnetworks/subnetwork" \
+      --service-account "$(gcloud config get-value account)" \
+      --use-private-address \
+      --regions us-central1 \
+      --user "${DSUB_USER_NAME}" \
+      --image "${ARTIFACT_REGISTRY_DOCKER_REPO}/vlegrand/plink_aof_ggs:5" \
+      --logging "${WORKSPACE_BUCKET}/dsub/logs/{job-name}/{user-id}/$(date +'%Y%m%d/%H%M%S')/{job-id}-{task-id}-{task-attempt}.log" \
+      "$@"
+}</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Docker image used here contains only PLINK2. However you can choose whichever image you'd like to run your analysis.
+Just make sure that the plink version has the parameters you wish to use.</p>
+</div>
+<p>This wrapper allows us to run dsub without having to retype the same parameters everytime.
+Now you can simply run the command <code>aou_dsub</code> with any additionnal parameter.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Please make sure to use a version of dsub equal or newer than <code>0.5.5</code>.
+You can check the current version with <code>dsub --version</code> and upgrade it with <code>pip install --upgrade dsub</code>.</p>
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../cov/" class="btn btn-neutral float-left" title="Covariates"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../gwas/" class="btn btn-neutral float-right" title="Splitting jobs">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2026 Statistical Genetics, Institut Pasteur</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/gloriabenoit/AllOfUs-GWAS" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../cov/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../gwas/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
