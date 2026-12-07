@@ -10,7 +10,7 @@ This tutorial assumes that you already have a Controlled Tier Researcher Workben
     All of Us genomic data is **only** available through the **Controlled Tier** of the Researcher Workbench.
     Therefore it is mandatory in order to perform this tutorial.
 
-This tutorial will guide you through every step needed in order to perform a basic GWAS using whole genome sequences for chromosome 1 to 22 with [PLINK2](https://www.cog-genomics.org/plink/2.0/). We will run 22 different GWAS, one for each chromosome, and combine the results locally.
+This tutorial will guide you through every step needed in order to perform a basic GWAS using whole genome sequences for chromosome 1 to 22 with [PLINK2](https://www.cog-genomics.org/plink/2.0/). We will run 22 different GWAS, one for each chromosome, using [dsub](https://github.com/DataBiosphere/dsub) (Version *0.5.5* or above) and combine the results locally.
 
 As an example, we will perform a linear regression on **Body Mass Index** (BMI, ID [903124](https://athena.ohdsi.org/search-terms/terms/903124)), computed for 574,677 participants, using genetic data from [Controlled Tier Dataset v9](https://support.researchallofus.org/hc/en-us/articles/360033200232-Data-Dictionaries) (Version *C2025Q4R6* released on 06/26/2026) and principal components from [All by All v8](https://support.researchallofus.org/hc/en-us/articles/27049847988884-Overview-of-the-All-by-All-tables-available-on-the-All-of-Us-Researcher-Workbench) (Version *C2024Q3R9* released on 02/20/2026).
 
@@ -32,3 +32,7 @@ This guide aims to serve as a stepping stone for a basic use of the All of Us Re
 It is meant to help you familiarize with the concepts to better understand how everything works.
 
 Feel free to browse the [Featured Workspaces](https://support.researchallofus.org/hc/en-us/articles/360059633052-Featured-Workspaces) which store very specific information for a lot of use cases of the workbench.
+
+## Acknowledgements
+
+This tutorial was written by Gloria BENOIT, with the help of Océane LI and Véronique LEGRAND.

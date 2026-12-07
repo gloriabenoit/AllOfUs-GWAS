@@ -1,44 +1,109 @@
-# Running jobs
+# Splitting jobs
 
 As mentionned in the [*Common Framework* section](framework.md), we will parallelize the GWAS using dsub.
-Splitting the jobs like this allows for adjustments in the required ressources, as well as a quicker GWAS overall.
+Splitting the jobs like this allows for a quicker GWAS overall.
 
-In total, we will run 22 jobs (one per chromosome) over 4 batches:
+## Tasks file
 
-* Chromosomes 1 and 2
-* Chromosomes 3 to 7
-* Chromosomes 8 to 14
-* Chromosomes 15 to 22
+To run a batch job with dsub, instead of calling it repeatedly you can input a special file: the task file.
+This file contains the variables, inputs, and outputs for each job in the batch.
 
-These groups were made based on the genetic files' sizes.
-We will need more powerful virtual machines for bigger chromosomes, but they can still be run at the same time as the others.
+To easily create these files, you can save the following code in a script named `bmi_task_file.py`:
 
-All scripts should be stored in `src`, thus we start off by moving there.
+```python title="bmi_task_file.py"
+"""Create tasks file for BMI."""
 
-```bash title="In a terminal"
-cd src
+import os
+
+PHENOTYPE = "BMI"
+NAME = f"gwas_{PHENOTYPE}"
+
+DATASET=os.environ.get('DATASET_URL')
+WORKSPACE=os.environ.get('WORKSPACE_BUCKET')
+
+ANCESTRY_PATH = f"{WORKSPACE}/data/processed/europeans_other.txt"
+PHENO_PATH = f"{WORKSPACE}/data/processed/{PHENOTYPE}.tsv"
+RELATED_PATH = f"{DATASET}/v9/wgs/short_read/snpindel/aux/relatedness/relatedness_flagged_samples.tsv"
+COV_PATH = f"{WORKSPACE}/data/processed/{PHENOTYPE}.covariates.tsv"
+
+TASK_FILE = f"tasks/{PHENOTYPE}.tsv"
+HEADER = ["--input INPUT_PGEN",
+          "--input INPUT_PSAM",
+          "--input INPUT_PVAR",
+          "--input INPUT_ANC",
+          "--input INPUT_PHENO",
+          "--input INPUT_REL",
+          "--input INPUT_COV",
+          "--output-recursive OUTPUT_DIR",
+          "--env OUTPUT_NAME",
+          "--env CHR_NUM"]
+
+def write_tasks(content, init=False):
+    """Write into task file.
+
+    Parameters
+    ----------
+    content : list
+        Items to write.
+    init : bool (optional)
+        If true, intializes (overwrites) file.
+
+    Returns
+    -------
+    tsv file
+        Updated task file.
+    """
+    mode = 'a'
+    if init:
+        mode='w'
+    with open(TASK_FILE, mode) as f_out:
+        f_out.write(f"{'\t'.join(content)}\n")
+
+def get_params(chrom):
+    """Get parameters for a chromsome.
+
+    Parameters
+    ----------
+    chrom : int
+        Chromosome number.
+
+    Returns
+    -------
+    list
+        Chromosome-specific parameters.
+    """
+    # Inputs
+    pfile_path = f"{DATASET}/v9/wgs/short_read/snpindel/acaf_threshold/pgen/acaf_threshold.chr{chrom}"
+    inputs = [pfile_path + ext for ext in [".pgen", ".psam", ".pvar"]]
+    inputs += [ANCESTRY_PATH, PHENO_PATH, RELATED_PATH, COV_PATH]
+
+    # Outputs
+    output_path = f"{WORKSPACE}/res"
+    outputs = [output_path,
+               f"{output_path}/{NAME}.{chrom}"]
+    
+    # Other variables
+    others = [str(chrom)]
+
+    return inputs + outputs + others
+
+# Create
+write_tasks(HEADER, init=True)
+
+# Fill
+for chrom in range(1, 23):
+    params = get_params(chrom)
+    write_tasks(params)
 ```
 
-## Notes on workflow engines
+Before we create the parameters, we need to first source `set_my_env.sh` in order to obtain values for `DATASET` and `WORKSPACE`.
 
-In the Researcher Workbench, multiple workflow engines are available:
+```bash
+source set_my_env.sh
+python bmi_task_file.py
+```
 
-* [dsub](https://github.com/DataBiosphere/dsub/tree/main)
-* [Cromwell](https://cromwell.readthedocs.io/en/stable/)
-* [Nextflow](https://docs.seqera.io/nextflow)
-
-!!! info
-    You can find more information on workflow engines in the workbench in the [official documentation on the matter](https://support.workbench.verily.com/docs/guides/workflows/workflows/).
-
-These engines allow for parallelization of jobs across multiple VM.
-However, job execution time involves more than just the speed of the command itself with time dedicated to locating the input, running the command and lastly delocalizing the output.
-
-This means that execution time are actually longer when using workflow engines than when running a regular notebook.
-We have also noticed that the tasks itself takes mare time than expected.
-
-For all of those reasons, we will avoid using those engines entirely, and simply use [AoU Jupyter notebooks](https://support.workbench.verily.com/docs/guides/cloud_apps/cloud_app_types/jupyterlab/).
-
-## GWAS command
+## PLINK command
 
 The PLINK command we use is the same for every chromosome, only the files used change.
 This means we can create one script that will work for every job.
@@ -50,96 +115,66 @@ You can save the following code in a script named `plink_gwas.sh`:
 ```bash title="plink_gwas.sh"
 #!/bin/bash
 
-pheno=$1
-chrom=$2
-pop=$3
-related=$4
-pheno_path=$5
-cov=$6
+NB_T=8
+MEM=7000
+INPUT_FILE="${INPUT_PGEN%.pgen}"
 
-pfile="/home/jupyter/workspace/cdrv9/vwb-aou-datasets-controlled-v9/v9/wgs/short_read/snpindel/acaf_threshold/pgen/acaf_threshold.chr$chrom"
-out="../res/gwas_$pheno.$chrom"
-
-threads=8
-mem=7000
-
-echo "Processing chromosome: "${chrom}
+echo "Processing chromosome: $CHR_NUM"
+echo "plink2 --input: $INPUT_FILE"
+echo "plink2 --output: $OUTPUT_NAME"
 
 time plink2 \
-    --pfile $pfile \
-    --no-psam-pheno \
-    --chr $chrom \
-    --keep $pop \
-    --remove $related \
-    --maf 0.01 \
-    --geno 0.1 \
-    --mind 0.1 \
-    --glm 'qt-residualize' 'hide-covar' \
-    --pheno iid-only ${INPUT_PHENO} \
-    --no-input-missing-phenotype \
-    --covar iid-only $cov \
-    --covar-name PC1-PC20,Sex,Age,Age2 \
-    --covar-variance-standardize \
-    --threads $threads \
-    --memory $mem \
-    --out $out
+        --pfile ${INPUT_FILE} \
+        --no-psam-pheno \
+        --chr ${CHR_NUM} \
+        --keep ${INPUT_ANC} \
+        --remove ${INPUT_REL} \
+        --maf 0.01 \
+        --geno 0.1 \
+        --mind 0.1 \
+        --glm 'cc-residualize' 'hide-covar' \
+        --pheno 'iid-only' ${INPUT_PHENO} \
+        --no-input-missing-phenotype \
+        --covar 'iid-only' ${INPUT_COV} \
+        --covar-name PC1-PC20,Age,Age2 \
+        --covar-variance-standardize \
+        --threads ${NB_T} \
+        --memory ${MEM} \
+        --out ${OUTPUT_NAME}
 
 ret=$?
 echo "plink2 finished with exit code:"$ret
 exit $ret
 ```
 
-```bash title="run_gwas.sh"
-#!/bin/bash
+## dsub command
 
-workspace="/home/jupyter/workspace"
+As mentionned previously, we will run 4 batches at the same time.
 
-pheno="BMI"
-pheno_path="$workspace/gwas_tutorial/data/processed/$pheno.tsv"
-pop="$workspace/gwas_tutorial/data/processed/europeans_other.txt"
-related="$workspace/cdrv9/vwb-aou-datasets-controlled-v9/v9/wgs/short_read/snpindel/relatedness/relatedness_flagged_samples.tsv"
-cov="$workspace/gwas_tutorial/data/processed/BMI.covariates.tsv"
+```bash title="dsub_gwas.sh"
+# !/bin/bash
 
-for chrom in $(seq 1 22); do
-    plink_gwas $pheno $chrom $pop $related $pheno_path $cov
-done
+source set_my_env.sh
+source aou_dsub.sh
+
+phenotype="BMI"
+name="gwas_$phenotype"
+
+echo ""
+echo "Chromosome 1 to 22"
+aou_dsub \
+    --machine-type "n2-standard-8" \
+    --disk-type=local-ssd \
+    --name "$name.1-22" \
+    --script plink_gwas.sh \
+    --tasks "tasks/$phenotype.tsv"
 ```
 
-```bash title="plink_gwas.sh"
-#!/bin/bash
+## Running the GWAS
 
-workspace="/home/jupyter/workspace"
+Lauching a dsub command outputs two commands: one to watch and one to cancel the job.
+To follow our jobs more easily and not loose track of them after the analysis, we store those commands inside of a text file.
 
-pheno="BMI"
-pheno_path="$workspace/gwas_tutorial/data/processed/$pheno.tsv"
-pop="$workspace/gwas_tutorial/data/processed/europeans_other.txt"
-related="$workspace/cdrv9/vwb-aou-datasets-controlled-v9/v9/wgs/short_read/snpindel/aux/relatedness/relatedness_flagged_samples.tsv"
-cov="$workspace/gwas_tutorial/data/processed/BMI.covariates.tsv"
-
-threads=4
-mem=7000
-
-for chrom in $(seq 1 22); do
-    pfile="$workspace/cdrv9/vwb-aou-datasets-controlled-v9/v9/wgs/short_read/snpindel/acaf_threshold/pgen/acaf_threshold.chr$chrom"
-    out="../res/gwas_$pheno.$chrom"
-
-    plink2 \
-        --chr $chrom \
-        --pfile $pfile \
-        --no-psam-pheno \
-        --keep $pop \
-        --remove $related \
-        --maf 0.01 \
-        --geno 0.1 \
-        --mind 0.1 \
-        --glm 'qt-residualize' 'hide-covar' \
-        --pheno iid-only $pheno_path \
-        --no-input-missing-phenotype \
-        --covar iid-only $cov \
-        --covar-name PC1-PC20,Sex,Age,Age2 \
-        --covar-variance-standardize \
-        --threads $threads \
-        --memory $mem \
-        --out $out
-done
+```bash
+bash dsub_gwas.sh &> commands/watch_BMI.txt
 ```

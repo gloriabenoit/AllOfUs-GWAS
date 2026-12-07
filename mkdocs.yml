@@ -2,7 +2,7 @@ site_name: All of Us GWAS tutorial
 repo_url: https://github.com/gloriabenoit/AllOfUs-GWAS
 site_author: Gloria BENOIT
 site_description: A step-by-step guide for performing a GWAS on All of Us Researcher Workbench.
-copyright: Copyright &copy; 2026 Gloria Benoit
+copyright: Copyright &copy; 2026 Statistical Genetics, Institut Pasteur
 
 nav:
     - Basics:
@@ -13,13 +13,15 @@ nav:
       - Accessing data: data.md
       - Building cohorts: cohort.md
       - Creating buckets: bucket.md
+      - Launching an app: app.md
     - Input files:
       - Genetic data: genetic.md
       - Phenotype: pheno.md
       - Individuals: ind.md
       - Covariates: cov.md
     - GWAS:
-      - Running jobs: gwas.md
+      - Common framework: framework.md
+      - Splitting jobs: gwas.md
       - Assembling results: results.md
     - Alternative options:
       - Binary phenotypes: binary.md
@@ -35,6 +37,7 @@ theme:
 markdown_extensions:
   - admonition
   - pymdownx.highlight:
+      auto_title: true
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true

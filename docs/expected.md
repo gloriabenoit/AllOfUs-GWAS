@@ -29,9 +29,6 @@ After completion, the runtime for each of them is the following:
 |   21   |    888,502    |     134,649    |      00h05      |             00h02            |
 |   22   |    895,732    |     140,667    |      00h05      |             00h02            |
 
-All jobs are run using the same machine, `n2-standard-8`, only the attached data disk size changes.
-This standard machine costs **0,388472 $US / 1 hour** (corresponding to the [rates](https://cloud.google.com/products/compute/pricing/general-purpose#n2-machine-types) as of October 2026).
-
 ## General information
 
 the primary cost driver is typically the VM itself. Additional charges will apply for persistent disk storage, networking, logging, and other cloud services depending on the workflow. As a result, your calculation is best viewed as an approximation rather than an exact prediction of the final billed amount. Regarding your specific questions:
