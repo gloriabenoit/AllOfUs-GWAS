@@ -1,11 +1,53 @@
-# Assembling results
+# Formatting results
 
-Most variants won't have a computed value, we can remove those before combining results.
+## Filtering variants with no values
 
-```python
-df.filter(pl.col("ERRCODE") == ".")
+In some cases, variant may not have any GWAS value.
+We can filter those out based on the *ERRCODE* field of the output file.
+
+You can save the following code in a script named `filter_variants.sh`:
+
+```bash title="filter_variants.sh"
+#!/bin/bash
+
+phenotype="BMI"
+name="gwas_$phenotype"
+ext="linear" # File extension .linear or .logistic.hybrid
+
+workspace="/home/jupyter/workspace/gwas_tutorial"
+
+# Filtering variants
+for chrom in {1..22}; do
+    in="$workspace/res/raw/$name.$chrom.$phenotype.glm.$ext"
+    out="$workspace/res/processed/$name.filtered.$chrom.$phenotype.glm.$ext"
+
+    head -n 1 $in > $out
+    awk -F"\t" -v var="\." '$17~var{print $0}' $in >> $out
+done
 ```
 
-```bash
-awk -F"\t" -v var="\." '$17~var{print $0}' $filename >> $out
+## Combining chromosomes
+
+```bash title="combine_res.sh"
+#!/bin/bash
+
+phenotype="BMI"
+name="gwas_$phenotype"
+ext="linear" # File extension .linear or .logistic.hybrid
+
+workspace="/home/jupyter/workspace/gwas_tutorial"
+out="$workspace/res/processed/$name.filtered.$phenotype.tsv"
+
+for chrom in {1..22}; do
+    in="$workspace/res/processed/$name.filtered.$chrom.$phenotype.glm.$ext"
+
+    if [ $chrom -eq 1 ]; then
+        head -n1 $in > $out
+    fi
+    tail -n +2 $in >> $out
+done
 ```
+
+!!! warning
+    Downloading results from the workbench can be a bit tricky, especially for bigger files.
+    You may want to keep one file per chromosome to more easily download them.

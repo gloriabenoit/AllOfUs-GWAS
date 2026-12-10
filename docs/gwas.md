@@ -78,9 +78,9 @@ def get_params(chrom):
     inputs += [ANCESTRY_PATH, PHENO_PATH, RELATED_PATH, COV_PATH]
 
     # Outputs
-    output_path = f"{WORKSPACE}/res"
+    output_path = f"{WORKSPACE}/res/raw"
     outputs = [output_path,
-               f"{output_path}/{NAME}.{chrom}"]
+               f"{NAME}.{chrom}"]
     
     # Other variables
     others = [str(chrom)]
@@ -136,11 +136,11 @@ time plink2 \
         --pheno 'iid-only' ${INPUT_PHENO} \
         --no-input-missing-phenotype \
         --covar 'iid-only' ${INPUT_COV} \
-        --covar-name PC1-PC20,Age,Age2 \
+        --covar-name PC1-PC20,Sex,Age,Age2 \
         --covar-variance-standardize \
         --threads ${NB_T} \
         --memory ${MEM} \
-        --out ${OUTPUT_NAME}
+        --out ${OUTPUT_DIR}/${OUTPUT_NAME}
 
 ret=$?
 echo "plink2 finished with exit code:"$ret
@@ -161,6 +161,7 @@ phenotype="BMI"
 name="gwas_$phenotype"
 
 echo ""
+echo "Phenotype $phenotype"
 echo "Chromosome 1 to 22"
 aou_dsub \
     --machine-type "n2-standard-8" \

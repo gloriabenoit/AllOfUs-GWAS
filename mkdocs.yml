@@ -22,12 +22,10 @@ nav:
     - GWAS:
       - Common framework: framework.md
       - Splitting jobs: gwas.md
-      - Assembling results: results.md
+      - Formatting results: results.md
     - Alternative options:
       - Binary phenotypes: binary.md
-      - MAF filtering: maf.md
-      - Running mutiple phenotypes: multi.md
-      - Stratifying your phenotypes: strats.md
+      - Mutiple phenotypes: multi.md
 
 theme:
   name: readthedocs

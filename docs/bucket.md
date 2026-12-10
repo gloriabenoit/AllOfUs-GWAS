@@ -16,6 +16,8 @@ Inside of our bucket, we will use the following structure.
 │   ├── processed
 │   └── raw
 ├── res
+│   ├── processed
+│   └── raw
 └── src
     ├── commands
     └── tasks
@@ -25,5 +27,5 @@ You can recreate it once inside an app with the following commands:
 
 ```bash title="In a terminal"
 path="/home/jupyter/workspace/gwas_tutorial"
-mkdir -p $path/data/raw $path/data/processed $path/res $path/src/commands $path/src/tasks
+mkdir -p $path/data/processed $path/data/raw $path/res/processed $path/res/raw $path/src/commands $path/src/tasks
 ```

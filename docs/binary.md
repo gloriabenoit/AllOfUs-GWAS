@@ -7,4 +7,4 @@ Not much changes when running a GWAS on a binary phenotype compared to a quantit
 * Execution time is much longer
 * PLINK output files end with `.glm.logistic.hybrid` (and not `.glm.linear`)
 
-The main hurdle is the definition of the cases and the controls.
+The main hurdle is the definition of the cases and the controls, knowing what fields to use, what thresholds, etc.

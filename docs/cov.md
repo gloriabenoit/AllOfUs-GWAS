@@ -53,15 +53,15 @@ pop = "EUR"
 pcs = pl.read_csv(f"../../cdrv9/vwb_aou_allxall_v8/v8/pca/pca_{pop}_pruned_scores_full.txt.bgz",
                  separator="\t",
                  columns=["s"] + [f"PC{i}" for i in range(1, 21)])
-participants = pl.read_csv("../data/raw/BMI.person_id.csv.gz").drop("sex_at_birth")
+participants = pl.read_csv("../data/raw/ALL.person_id.csv.gz").drop("sex_at_birth")
 
 # Format sex and age
 ref_v9 = datetime.strptime("2025-01-01 00:00:00 UTC", "%Y-%m-%d %H:%M:%S %Z")
 
 info = participants.with_columns(
-    Sex = pl.when(pl.col.T_DISP_sex_at_birth == "Male")
+    Sex = pl.when(pl.col("T_DISP_sex_at_birth") == "Male")
         .then(1)
-        .otherwise(pl.when(pl.col.T_DISP_sex_at_birth == "Female")
+        .otherwise(pl.when(pl.col("T_DISP_sex_at_birth") == "Female")
             .then(2)
             .otherwise(pl.lit("NA"))),
     Age = (ref_v9 - pl.col("date_of_birth").str.to_datetime("%Y-%m-%d %H:%M:%S %Z")).dt.total_seconds() / (365 * 24 * 3600)
