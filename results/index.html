@@ -5,14 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Gloria BENOIT" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Assembling results - All of Us GWAS tutorial</title>
+    <title>Formatting results - All of Us GWAS tutorial</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Assembling results";
+        var mkdocs_page_name = "Formatting results";
         var mkdocs_page_input_path = "results.md";
         var mkdocs_page_url = null;
       </script>
@@ -76,8 +76,12 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../gwas/">Splitting jobs</a>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Assembling results</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Formatting results</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#filtering-variants-with-no-values">Filtering variants with no values</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#combining-chromosomes">Combining chromosomes</a>
+    </li>
     </ul>
                   </li>
               </ul>
@@ -85,11 +89,7 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../binary/">Binary phenotypes</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../maf/">MAF filtering</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Running mutiple phenotypes</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../strats/">Stratifying your phenotypes</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Mutiple phenotypes</a>
                   </li>
               </ul>
       </div>
@@ -107,7 +107,7 @@
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">GWAS</li>
-      <li class="breadcrumb-item active">Assembling results</li>
+      <li class="breadcrumb-item active">Formatting results</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/gloriabenoit/AllOfUs-GWAS/edit/master/docs/results.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -117,10 +117,50 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="assembling-results">Assembling results</h1>
-<p>Most variants won't have a computed value, we can remove those before combining results.</p>
-<pre class="highlight"><code class="language-python">df.filter(pl.col("ERRCODE") == ".")</code></pre>
-<pre class="highlight"><code class="language-bash">awk -F"\t" -v var="\." '$17~var{print $0}' $filename &gt;&gt; $out</code></pre>
+                <h1 id="formatting-results">Formatting results</h1>
+<h2 id="filtering-variants-with-no-values">Filtering variants with no values</h2>
+<p>In some cases, variant may not have any GWAS value.
+We can filter those out based on the <em>ERRCODE</em> field of the output file.</p>
+<p>You can save the following code in a script named <code>filter_variants.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">#!/bin/bash
+
+phenotype="BMI"
+name="gwas_$phenotype"
+ext="linear" # File extension .linear or .logistic.hybrid
+
+workspace="/home/jupyter/workspace/gwas_tutorial"
+
+# Filtering variants
+for chrom in {1..22}; do
+    in="$workspace/res/raw/$name.$chrom.$phenotype.glm.$ext"
+    out="$workspace/res/processed/$name.filtered.$chrom.$phenotype.glm.$ext"
+
+    head -n 1 $in &gt; $out
+    awk -F"\t" -v var="\." '$17~var{print $0}' $in &gt;&gt; $out
+done</code></pre>
+<h2 id="combining-chromosomes">Combining chromosomes</h2>
+<pre class="highlight"><code class="language-bash">#!/bin/bash
+
+phenotype="BMI"
+name="gwas_$phenotype"
+ext="linear" # File extension .linear or .logistic.hybrid
+
+workspace="/home/jupyter/workspace/gwas_tutorial"
+out="$workspace/res/processed/$name.filtered.$phenotype.tsv"
+
+for chrom in {1..22}; do
+    in="$workspace/res/processed/$name.filtered.$chrom.$phenotype.glm.$ext"
+
+    if [ $chrom -eq 1 ]; then
+        head -n1 $in &gt; $out
+    fi
+    tail -n +2 $in &gt;&gt; $out
+done</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Downloading results from the workbench can be a bit tricky, especially for bigger files.
+You may want to keep one file per chromosome to more easily download them.</p>
+</div>
               
             </div>
           </div><footer>

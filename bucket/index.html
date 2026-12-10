@@ -78,18 +78,14 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../gwas/">Splitting jobs</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../results/">Assembling results</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../results/">Formatting results</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Alternative options</span></p>
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../binary/">Binary phenotypes</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../maf/">MAF filtering</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Running mutiple phenotypes</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../strats/">Stratifying your phenotypes</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi/">Mutiple phenotypes</a>
                   </li>
               </ul>
       </div>
@@ -131,12 +127,14 @@
 │   ├── processed
 │   └── raw
 ├── res
+│   ├── processed
+│   └── raw
 └── src
     ├── commands
     └── tasks</code></pre>
 <p>You can recreate it once inside an app with the following commands:</p>
 <pre class="highlight"><code class="language-bash">path="/home/jupyter/workspace/gwas_tutorial"
-mkdir -p $path/data/raw $path/data/processed $path/res $path/src/commands $path/src/tasks</code></pre>
+mkdir -p $path/data/processed $path/data/raw $path/res/processed $path/res/raw $path/src/commands $path/src/tasks</code></pre>
               
             </div>
           </div><footer>

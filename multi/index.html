@@ -5,14 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Gloria BENOIT" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Running mutiple phenotypes - All of Us GWAS tutorial</title>
+    <title>Mutiple phenotypes - All of Us GWAS tutorial</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Running mutiple phenotypes";
+        var mkdocs_page_name = "Mutiple phenotypes";
         var mkdocs_page_input_path = "multi.md";
         var mkdocs_page_url = null;
       </script>
@@ -76,24 +76,20 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../gwas/">Splitting jobs</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../results/">Assembling results</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../results/">Formatting results</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Alternative options</span></p>
               <ul class="current">
                   <li class="toctree-l1"><a class="reference internal" href="../binary/">Binary phenotypes</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../maf/">MAF filtering</a>
-                  </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Running mutiple phenotypes</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Mutiple phenotypes</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#phenotype-file">Phenotype file</a>
+    <li class="toctree-l2"><a class="reference internal" href="#different-phenotypes">Different phenotypes</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#tasks-file">Tasks file</a>
+    <li class="toctree-l2"><a class="reference internal" href="#stratified-phenotypes">Stratified phenotypes</a>
     </li>
     </ul>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../strats/">Stratifying your phenotypes</a>
                   </li>
               </ul>
       </div>
@@ -111,7 +107,7 @@
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">Alternative options</li>
-      <li class="breadcrumb-item active">Running mutiple phenotypes</li>
+      <li class="breadcrumb-item active">Mutiple phenotypes</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/gloriabenoit/AllOfUs-GWAS/edit/master/docs/multi.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -121,25 +117,26 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="running-multiple-phenotypes">Running multiple phenotypes</h1>
-<p>PLINK2 defaults to analyzing all phenotypes found in the phenotype file (<a href="https://www.cog-genomics.org/plink/2.0/input#pheno"><code>--pheno</code> flag</a>).
-This is particularly useful in our context since it means that we can run multiple GWAS in the same virtual machine, thus cutting back on costs.</p>
+                <h1 id="multiple-phenotypes">Multiple phenotypes</h1>
+<p>Running multiple phenotypes in the same job allows for the preprocessing to be run only once, thereby saving time and cutting back on costs.
+It is even more interesting for us considering the time dedicated to input localization when using dsub, which also can be done only once.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Running multiple phenotypes at once can be done only when the populations and/or filters are the same.
+<p>Running multiple phenotypes at once should be done only when the populations and/or filters are the same.
 For instance, MAF filtering is only done once at the beginning so it's better to avoid mixing populations to not loose any important variant.</p>
 </div>
-<h2 id="phenotype-file">Phenotype file</h2>
-<p>Running multiple phenotypes at once is not harder than running one.
-The only difference between running one and multiple phenotype is the number of columns in the phenotype file.</p>
+<p>PLINK2 defaults to analyzing all phenotypes found in the phenotype file (<a href="https://www.cog-genomics.org/plink/2.0/input#pheno"><code>--pheno</code> flag</a>).
+This means you can simply add more columns to your phenotype file.</p>
+<h2 id="different-phenotypes">Different phenotypes</h2>
 <p>If you have multiple phenotype file, you can easily merge them into one with the following code:</p>
 <pre class="highlight"><code class="language-python">"""Merge multiple phenotype files."""
+
 import polars as pl
 from functools import reduce
 
-phenotypes = ["../data/processed/BMI_under_35.tsv",
-              "../data/processed/BMI_over_35.tsv"]
-output = "../data/processed/all_BMI.tsv"
+phenotypes = ["../data/processed/BMI.tsv",
+              "../data/processed/Height.tsv"]
+output = "../data/processed/Physical_measures.tsv"
 
 dfs = [pl.read_csv(filename, separator="\t") for filename in phenotypes]
 merged_df = reduce(lambda pheno, current: pheno.join(current, on="IID", how="full", coalesce=True), dfs)
@@ -149,137 +146,35 @@ merged_df.write_csv(output, separator="\t")</code></pre>
 <p class="admonition-title">Tip</p>
 <p>Fully joining the dataframes prevents from loosing individuals not found in all cohorts.</p>
 </div>
-<h2 id="tasks-file">Tasks file</h2>
-<p>Since the number of output files changed, we also need to update the <a href="../gwas/#tasks-file">creation of the tasks file</a> for dsub.</p>
-<p>The following code allows for easy writing of the tasks file, no matter the number of phenotypes.</p>
-<pre class="highlight"><code class="language-python">"""Create tasks file for multiple phenotypes at once."""
+<h2 id="stratified-phenotypes">Stratified phenotypes</h2>
+<p>You may want to stratify a given phenotype, meaning divide it in groups based on an external variable like sex, age or another phenotype.
+Then you can simply mark participants outside of your sub-cohort as null.</p>
+<p>The following code is an example of sex-stratification:</p>
+<pre class="highlight"><code class="language-python">"""Merge multiple phenotype files."""
 
-import os
+import polars as pl
 
-PHENOTYPE = "BMI"
-NAME = f"gwas_{PHENOTYPE}"
-PHENOTYPES = {"BMI_under_35": "linear",
-              "BMI_over_35": "linear"} # linear or logistic.hybrid
+bmi = pl.read_csv("../data/processed/BMI.tsv",
+                  separator="\t")
+participants = pl.read_csv("../data/raw/ALL.person_id.csv.gz", columns=["IID", "T_DISP_sex_at_birth"])
+output = "../data/processed/sex_stratified_BMI.tsv"
 
-DATASET=os.environ.get('DATASET_URL')
-WORKSPACE=os.environ.get('WORKSPACE_BUCKET')
+df = bmi.join(participants, on="IID", how="semi")
+df = df.with_columns(
+    fBMI = pl.when(pl.col("T_DISP_sex_at_birth") == "Female")
+        .then(pl.col("BMI"))
+        .otherwise(pl.lit("NA")),
+    mBMI = pl.when(pl.col("T_DISP_sex_at_birth") == "Male")
+        .then(pl.col("BMI"))
+        .otherwise(pl.lit("NA"))
+).drop("T_DISP_sex_at_birth")
 
-ANCESTRY_PATH = f"{WORKSPACE}/data/processed/europeans_other.txt"
-PHENO_PATH = f"{WORKSPACE}/data/processed/{PHENOTYPE}.tsv"
-COV_PATH = f"{WORKSPACE}/data/processed/{PHENOTYPE}.recomputed_covariates.tsv"
-
-TASKS_OUTPUT = [f"tasks/{NAME}.{group}.tsv" for group in ["1-2", "3-7", "8-14", "15-22"]]
-
-
-def get_header():
-    # Genetic data
-    header = ["--input INPUT_PGEN",
-              "--input INPUT_PSAM",
-              "--input INPUT_PVAR"]
-
-    # Ancestry file
-    header += ["--input INPUT_ANC"]
-
-    # Phenotype file
-    header += ["--input INPUT_PHENO"]
-
-    # Covariates file
-    header += ["--input INPUT_COV"]
-
-    # Output file (One per phenotype and a log)
-    header += [f"--output OUTPUT_RES{i}" for i in range(1, len(PHENOTYPES) + 1)]
-    header += ["--output OUTPUT_LOG"]
-
-    # Chromosome value
-    header += ["--env CHR_NUM"]
-
-    return header
-
-def init_tasks(filename):
-    """Initialize task file.
-
-    Parameters
-    ----------
-    filename : str
-        Task file path.
-
-    Returns
-    -------
-    tsv file
-        Header for task parameters
-    """
-    header = get_header()
-    with open(filename, 'w') as f_out:
-        f_out.write(f"{'\t'.join(header)}\n")
-
-def get_tasks(chrom):
-    """Get corresponding task file.
-
-    Parameters
-    ----------
-    chrom : int
-        Chromosome number.
-
-    Returns
-    -------
-    str
-        Task file path.
-    """
-    if chrom &lt;= 2:
-        return TASKS_OUTPUT[0]
-    if chrom &lt;= 7:
-        return TASKS_OUTPUT[1]
-    if chrom &lt;= 14:
-        return TASKS_OUTPUT[2]
-    return TASKS_OUTPUT[3]
-
-def get_params(chrom):
-    pfile_path = f"{DATASET}/v9/wgs/short_read/snpindel/acaf_threshold/pgen/acaf_threshold.chr{chrom}"
-
-    # Inputs
-    inputs = [pfile_path + ext for ext in [".pgen", ".psam", ".pvar"]]
-    inputs += [ANCESTRY_PATH, VARIANTS_PATH, PHENO_PATH, COV_PATH]
-
-    # Outputs
-    output_path = f"{WORKSPACE}/res/{NAME}.{chrom}"
-    outputs = [f"{output_path}.{pheno}.glm.{reg}" for pheno, reg in PHENOTYPES.items()]
-    outputs += [f"{output_path}.log",
-               str(chrom)]
-    return inputs, outputs
-
-def add_params(chrom):
-    """Add parameters to task file.
-
-    Parameters
-    ----------
-    chrom : int
-        Chromosome number.
-
-    Returns
-    -------
-    tsv
-        Updated task file with parameters for the chromosome specified.
-    """
-    filename = get_tasks(chrom)
-    inputs, outputs = get_params(chrom)
-
-    # Append to file
-    with open(filename, 'a') as f_out:
-        f_out.write(f"{'\t'.join(inputs + outputs)}\n")
-
-# Create
-for filename in TASKS_OUTPUT:
-    init_tasks(filename)
-
-# Fill
-for chrom in range(1, 23):
-    add_params(chrom)</code></pre>
+df.write_csv(output, separator="\t")</code></pre>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../maf/" class="btn btn-neutral float-left" title="MAF filtering"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../strats/" class="btn btn-neutral float-right" title="Stratifying your phenotypes">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../binary/" class="btn btn-neutral float-left" title="Binary phenotypes"><span class="icon icon-circle-arrow-left"></span> Previous</a>
     </div>
 
   <hr/>
@@ -307,10 +202,8 @@ for chrom in range(1, 23):
         </span>
     
     
-      <span><a href="../maf/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../binary/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
-    
-      <span><a href="../strats/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
