@@ -126,7 +126,7 @@
 </ul>
 </li>
 <li><strong>Autostop</strong>:<ul>
-<li><strong>Hours</strong> 0.5</li>
+<li><strong>Hours</strong> 0.25</li>
 <li><strong>Duration unit</strong>: Hours</li>
 </ul>
 </li>
@@ -139,7 +139,8 @@
 </ul>
 </li>
 </ol>
-<p>The estimated price is around <strong>$0.2366/h</strong> (corresponding to the <a href="https://cloud.google.com/products/compute/pricing/general-purpose#n1-machine-types">rates</a> as of November 2026).</p>
+<p>The estimated price is around <strong>$0.2366 per hour</strong> (corresponding to the <a href="https://cloud.google.com/products/compute/pricing/general-purpose#n1-machine-types">rates</a> as of December 2026).
+However, since we don't need the full hour to run the code (only a few minutes) the final cost will be reduced.</p>
 <p>Notebooks come with an array of already installed packages, but we will add the <code>polars</code> package for all of the preprocessing.</p>
 <pre class="highlight"><code class="language-bash">pip install polars</code></pre>
 <div class="admonition warning">

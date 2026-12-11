@@ -57,6 +57,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#apps">Apps</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#workflows">Workflows</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#egress-alerts">Egress alerts</a>
     </li>
     </ul>
@@ -131,6 +133,10 @@
 <p>If this is your first time using the All of Us Researcher Workbench, or if you are unsure about how some things work, please read this page. However, it is obviously not mandatory to complete the tutorial.</p>
 <p>For more detailed information, you can check the <a href="https://support.researchallofus.org/hc/en-us">User Support Hub</a> for a <a href="https://support.researchallofus.org/hc/en-us/articles/41981050556564-Researcher-Workbench-Getting-Started-Guide">quickstart</a> or a tutorial on the <a href="https://support.researchallofus.org/hc/en-us/articles/41981213271188-Data-Explorer-in-Researcher-Workbench">Data Explorer</a>.</p>
 <h2 id="workspace">Workspace</h2>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>To set up your first workspace, please check the <a href="https://support.researchallofus.org/hc/en-us/articles/41981050556564-Researcher-Workbench-Getting-Started-Guide">official documentation on the matter</a>.</p>
+</div>
 <p>Your workspace is your main access to the All of Us data. It includes four tabs:</p>
 <ul>
 <li>The <strong><em>Overview</em></strong> tab includes an editable version of the workspace description provided during the workspace creation process</li>
@@ -139,10 +145,6 @@
 <li>The <strong><em>Workflows</em></strong> tab is where you can add, run, and monitor workflows after they have been added to the workspace</li>
 </ul>
 <p>You will be mainly using the <em>Resources</em> and <em>Apps</em> tabs.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>To set up your first workspace, please check the <a href="https://support.researchallofus.org/hc/en-us/articles/41981050556564-Researcher-Workbench-Getting-Started-Guide">official documentation on the matter</a>.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>You can't change the pod (billing) of a workspace once it's selected. If you want to change it, you need to duplicate the workspace.</p>
@@ -164,20 +166,30 @@ Each bucket has a globally unique name, and a storage region that’s specified 
 <p>Buckets can be browsed directly from the workspace's page.
 However, you can only view notebooks. To open any other type of files, you need to launch an app.</p>
 <h2 id="apps">Apps</h2>
-<p>Once launched, an app will not stop unless there has been an egress alert</p>
-<p>You can stop a running app to save its information without needing to interact with it. Stopped apps are less expensive then running ones.</p>
+<p>A cloud app is a configurable pool of cloud computing resources. Cloud apps consist of a virtual machine and a persistent disk, with some useful libraries and tools preinstalled.
+They are your main way of interacting with AoU data.</p>
+<p>Apps take 5 to 15 minutes to start up and can be "turned off" two ways:</p>
+<ul>
+<li><strong>Stopping</strong> an app means putting it on stand by, reducing its costs greatly. This is particularly useful when you don't want to loose the context of your analysis as a stopped app can be restarted.</li>
+<li><strong>Deleting</strong> an app means removing it entirely. It is useful when your analysis is done, to avoid paying for extra resources.</li>
+</ul>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>If the context of your app does not matter, we recommend deleting it rather than stopping since the time needed to restart will be the same.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Always launch your app first to wait less before it's available.</p>
+<h2 id="workflows">Workflows</h2>
+<p>In the Researcher Workbench, multiple workflow engines are available:</p>
+<ul>
+<li><a href="https://github.com/DataBiosphere/dsub/tree/main">dsub</a></li>
+<li><a href="https://cromwell.readthedocs.io/en/stable/">Cromwell</a></li>
+<li><a href="https://docs.seqera.io/nextflow">Nextflow</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>You can find more information on workflow engines in the workbench in the <a href="https://support.workbench.verily.com/docs/guides/workflows/workflows/">official documentation on the matter</a>.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Apps launch time can range from 5 to 15 minutes.</p>
-</div>
+<p>These engines allow for parallelization of jobs across multiple virtual machines and will automatically stop once execution is completed.</p>
+<p>Most need to be launched from an app, but Cromwell jobs can actually be viewed from the <em>Workflow</em> tab of your workspace.</p>
 <h2 id="egress-alerts">Egress alerts</h2>
 <p>Sometimes, running apps can be stopped because of a potential data egress from your workspace. This alert allows AoU to monitor any potential policies violiating behavior.
 However, it can sometimes happen when working with large sized data (i.e.: genomics) or large sized notebooks.</p>
