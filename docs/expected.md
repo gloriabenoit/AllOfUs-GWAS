@@ -1,41 +1,46 @@
 # Expected runtime and cost
 
-In this tutorial, we run a total of 22 jobs, one per chromosome.
+## Total cost
 
+In this tutorial, we run a total of 22 jobs, one per chromosome.
 After completion, the runtime for each of them is the following:
 
 | Chrom. | Var. (Pre QC) | Var. (Post QC) | Total time (VM) | Regression time (PLINK only) |
 |:------:|:-------------:|:--------------:|:---------------:|:----------------------------:|
-|    1   |   4,792,392   |     769,632    |      07h55      |             04h11            |
-|    2   |   5,146,957   |     825,797    |      07h44      |             04h17            |
-|    3   |   4,229,765   |     700,466    |      07h25      |             04h08            |
-|    4   |   4,232,258   |     722,233    |      07h32      |             04h13            |
-|    5   |   3,883,935   |     638,514    |      06h36      |             03h25            |
-|    6   |   3,733,692   |     666,014    |      06h48      |             03h33            |
-|    7   |   3,528,508   |     584,450    |      06h16      |             03h05            |
-|    8   |   3,347,761   |     539,025    |      06h50      |             03h32            |
-|    9   |   2,694,863   |     431,184    |      05h47      |             03h05            |
-|   10   |   2,991,943   |     506,581    |      06h33      |             03h17            |
-|   11   |   2,935,528   |     490,286    |      06h30      |             03h30            |
-|   12   |   2,849,035   |     478,685    |      05h54      |             03h08            |
-|   13   |   2,110,938   |     365,535    |      03h43      |             01h34            |
-|   14   |   1,939,641   |     327,201    |      03h31      |             01h37            |
-|   15   |   1,796,321   |     284,836    |      03h33      |             01h25            |
-|   16   |   1,977,954   |     300,946    |      04h07      |             01h44            |
-|   17   |   1,774,503   |     269,096    |      03h39      |             01h29            |
-|   18   |   1,670,057   |     282,599    |      03h32      |             01h43            |
-|   19   |   1,407,440   |     233,924    |      02h38      |             01h37            |
-|   20   |    1365,479   |     221,790    |      02h26      |             01h04            |
-|   21   |    888,502    |     134,649    |      00h05      |             00h02            |
-|   22   |    895,732    |     140,667    |      00h05      |             00h02            |
+|    1   |   4,792,392   |     769,606    |      21min      |             13min            |
+|    2   |   5,146,957   |     825,827    |      22min      |             14min            |
+|    3   |   4,229,765   |     700,498    |      19min      |             11min            |
+|    4   |   4,232,258   |     722,226    |      18min      |             10min            |
+|    5   |   3,883,935   |     638,511    |      16min      |             10min            |
+|    6   |   3,733,692   |     666,025    |      17min      |             10min            |
+|    7   |   3,528,508   |     584,428    |      15min      |             9min             |
+|    8   |   3,347,761   |     539,030    |      13min      |             8min             |
+|    9   |   2,694,863   |     431,155    |      12min      |             7min             |
+|   10   |   2,991,943   |     506,527    |      13min      |             8min             |
+|   11   |   2,935,528   |     490,243    |      13min      |             8min             |
+|   12   |   2,849,035   |     478,680    |      13min      |             8min             |
+|   13   |   2,110,938   |     365,576    |       9min      |             6min             |
+|   14   |   1,939,641   |     327,207    |       9min      |             5min             |
+|   15   |   1,796,321   |     284,853    |       8min      |             5min             |
+|   16   |   1,977,954   |     300,932    |       9min      |             5min             |
+|   17   |   1,774,503   |     269,098    |       8min      |             4min             |
+|   18   |   1,670,057   |     282,586    |       7min      |             4min             |
+|   19   |   1,407,440   |     233,904    |       7min      |             3min             |
+|   20   |    1365,479   |     221,781    |       6min      |             3min             |
+|   21   |    888,502    |     134,644    |       3min      |             2min             |
+|   22   |    895,732    |     140,672    |       3min      |             2min             |
+
+This tutorial uses a machine of type *n2-standard-8* of 8 cores and 32Gio of memory, costing **\$0.3884 per hour** (corresponding to the [rates](https://cloud.google.com/products/compute/pricing/general-purpose#n2-machine-types) as of December 2026).
+We are also using a local ssd disk of 375Gio (minimum value), costing **\$0.00011 per Gio** (corresponding to the [rates](https://cloud.google.com/compute/disks-image-pricing?hl=fr#local-ssd) as of December 2026).
+
+The whole GWAS should cost about **\$1.70** for a total execution time of 263 minutes.
 
 ## General information
 
-the primary cost driver is typically the VM itself. Additional charges will apply for persistent disk storage, networking, logging, and other cloud services depending on the workflow. As a result, your calculation is best viewed as an approximation rather than an exact prediction of the final billed amount. Regarding your specific questions:
+The primary cost driver is typically the virtual machine (VM) itself. Additional charges will apply for persistent disk storage, networking, logging, and other cloud services depending on the workflow.
 
-Compute charges generally begin when the cloud resources are provisioned and the virtual machine starts running, not when your analysis code begins doing useful work. This means time spent starting up the VM, pulling containers, staging files, and shutting down resources can contribute to costs. Charges are incurred as cloud resources are consumed, but there is typically a delay before they appear in billing reports. Billing information is not always reflected immediately after job completion. Depending on the service, costs may take several hours or longer to appear in reporting dashboards.
-
-We can help you navigate and investigate the spend reports associated with your initial credits while still active. Once you have your own billing account attached to a billing pod, you can access much more detailed spending information through the Google Cloud Billing Console, including breakdowns by project, service, and SKU.
+Compute charges generally begin when the cloud resources are provisioned and the virtual machine starts running, not when your analysis code begins doing useful work.
+This means time spent starting up the VM, pulling containers, staging files, and shutting down resources can contribute to costs.
 
 ## Watching your spend report
 
@@ -50,3 +55,4 @@ To do so, you can follow these steps:
 * Select *Go to linked billing account*
 
 Here you will be able to see the total cost of your jobs.
+Charges are incurred as cloud resources are consumed, but there is typically a delay before they appear in billing reports.

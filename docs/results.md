@@ -26,7 +26,17 @@ for chrom in {1..22}; do
 done
 ```
 
+Then you can simply run it:
+
+```bash title="In a terminal"
+bash filter_variants.sh
+```
+
 ## Combining chromosomes
+
+Since all of our results are separated across 22 files, we want to combine them into a single one.
+
+You can save the following code in a script named `combine_res.sh`:
 
 ```bash title="combine_res.sh"
 #!/bin/bash
@@ -46,6 +56,12 @@ for chrom in {1..22}; do
     fi
     tail -n +2 $in >> $out
 done
+```
+
+Lastly, you can combine your results with the following command:
+
+```bash title="In a terminal"
+bash combine_res.sh
 ```
 
 !!! warning

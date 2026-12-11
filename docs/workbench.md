@@ -6,6 +6,9 @@ For more detailed information, you can check the [User Support Hub](https://supp
 
 ## Workspace
 
+!!! info
+    To set up your first workspace, please check the [official documentation on the matter](https://support.researchallofus.org/hc/en-us/articles/41981050556564-Researcher-Workbench-Getting-Started-Guide).
+
 Your workspace is your main access to the All of Us data. It includes four tabs:
 
 * The ***Overview*** tab includes an editable version of the workspace description provided during the workspace creation process
@@ -14,9 +17,6 @@ Your workspace is your main access to the All of Us data. It includes four tabs:
 * The ***Workflows*** tab is where you can add, run, and monitor workflows after they have been added to the workspace
 
 You will be mainly using the *Resources* and *Apps* tabs.
-
-!!! info
-    To set up your first workspace, please check the [official documentation on the matter](https://support.researchallofus.org/hc/en-us/articles/41981050556564-Researcher-Workbench-Getting-Started-Guide).
 
 !!! warning
     You can't change the pod (billing) of a workspace once it's selected. If you want to change it, you need to duplicate the workspace.
@@ -45,18 +45,31 @@ However, you can only view notebooks. To open any other type of files, you need 
 
 ## Apps
 
-Once launched, an app will not stop unless there has been an egress alert
+A cloud app is a configurable pool of cloud computing resources. Cloud apps consist of a virtual machine and a persistent disk, with some useful libraries and tools preinstalled.
+They are your main way of interacting with AoU data.
 
-You can stop a running app to save its information without needing to interact with it. Stopped apps are less expensive then running ones.
+Apps take 5 to 15 minutes to start up and can be "turned off" two ways:
+
+* **Stopping** an app means putting it on stand by, reducing its costs greatly. This is particularly useful when you don't want to loose the context of your analysis as a stopped app can be restarted.
+* **Deleting** an app means removing it entirely. It is useful when your analysis is done, to avoid paying for extra resources.
 
 !!! tip
     If the context of your app does not matter, we recommend deleting it rather than stopping since the time needed to restart will be the same.
 
-!!! tip
-    Always launch your app first to wait less before it's available.
+## Workflows
 
-!!! warning
-    Apps launch time can range from 5 to 15 minutes.
+In the Researcher Workbench, multiple workflow engines are available:
+
+* [dsub](https://github.com/DataBiosphere/dsub/tree/main)
+* [Cromwell](https://cromwell.readthedocs.io/en/stable/)
+* [Nextflow](https://docs.seqera.io/nextflow)
+
+!!! info
+    You can find more information on workflow engines in the workbench in the [official documentation on the matter](https://support.workbench.verily.com/docs/guides/workflows/workflows/).
+
+These engines allow for parallelization of jobs across multiple virtual machines and will automatically stop once execution is completed.
+
+Most need to be launched from an app, but Cromwell jobs can actually be viewed from the *Workflow* tab of your workspace.
 
 ## Egress alerts
 
